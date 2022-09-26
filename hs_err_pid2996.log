@@ -1,0 +1,38 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x0000000000000000, pid=2996, tid=22787
+#
+# JRE version: OpenJDK Runtime Environment (15.0.2+7) (build 15.0.2+7-27)
+# Java VM: OpenJDK 64-Bit Server VM (15.0.2+7-27, mixed mode, tiered, compressed oops, g1 gc, bsd-amd64)
+# Problematic frame:
+# C  0x0000000000000000
+#
+# No core dump will be written. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+# If you would like to submit a bug report, please visit:
+#   https://bugreport.java.com/bugreport/crash.jsp
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -XX:+ShowCodeDetailsInExceptionMessages -agentlib:jdwp=transport=dt_socket,suspend=y,address=localhost:51482 -ea -Dfile.encoding=UTF-8 org.testng.remote.RemoteTestNG -serport 51477 -protocol json -d /Users/rizwansakhi/eclipse-workspace/NextCyberMart/test-output /var/folders/5w/vyfb5prs53g07_6xxfp9dhtm0000gn/T/testng-eclipse--648658433/testng-customsuite.xml
+
+Host: MacBookAir7,2 x86_64 1800 MHz, 4 cores, 8G, Darwin 20.6.0
+Time: Fri Sep 16 15:48:58 2022 PKT elapsed time: 123.073968 seconds (0d 0h 2m 3s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007fb236844200):  JavaThread "Signal Dispatcher" daemon [_thread_in_vm, id=22787, stack(0x00007000067ba000,0x00007000068ba000)]
+
+Stack: [0x00007000067ba000,0x00007000068ba000],  sp=0x00007000068b8348,  free space=1016k
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  jdk.internal.misc.Signal.dispatch(I)V+25 java.base@15.0.2
+v  ~StubRoutines::call_stub
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+
+Register to memory mapping:
+
+RAX=0x00007fb235d052e0 points into unknown readable memory: 0x000000010eeabe40 | 40 be ea 0e 01 00 00 00
+RBX=
