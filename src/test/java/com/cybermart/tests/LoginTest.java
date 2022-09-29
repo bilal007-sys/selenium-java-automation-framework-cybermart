@@ -47,18 +47,23 @@ public class LoginTest extends BaseClass {
 	@Test(priority = 2, enabled = true)
 	public void verifyElementsLoaded() {
 
-		softAssert.assertTrue(loginPage.isLoginLabelVisible());
-		softAssert.assertTrue(loginPage.isEmailFieldVisible());
-		softAssert.assertTrue(loginPage.isPasswordFieldVisible());
-		softAssert.assertTrue(loginPage.isRegisterLinkVisible());
-		softAssert.assertTrue(loginPage.isLoginButtonVisible());
-		softAssert.assertTrue(loginPage.isGoogleButtonVisible());
-		softAssert.assertTrue(loginPage.isFacebookButtonVisible());
-		softAssert.assertTrue(loginPage.isTogglePasswordButtonVisible());
-		softAssert.assertTrue(loginPage.isForgotPasswordLinkVisible());
+		softAssert.assertTrue(isWebElementDisplayed(loginPage.getLabelLogin()));
+		softAssert.assertTrue(isWebElementDisplayed(loginPage.getInputFieldEmail()));
+		softAssert.assertTrue(isWebElementDisplayed(loginPage.getInputFieldPassword()));
+		softAssert.assertTrue(isWebElementDisplayed(loginPage.getLinkRegister()));
+		softAssert.assertTrue(isWebElementDisplayed(loginPage.getButtonLogin()));
+		softAssert.assertTrue(isWebElementDisplayed(loginPage.getButtonLoginWithGoogle()));
+		softAssert.assertTrue(isWebElementDisplayed(loginPage.getButtonLoginWithFacebook()));
+		softAssert.assertTrue(isWebElementDisplayed(loginPage.getButtonTogglePassword()));
+		softAssert.assertTrue(isWebElementDisplayed(loginPage.getLinkForgotPassword()));
 		softAssert.assertAll();
+
 	}
 
+	/*
+	 * This test case is disabled for now as used library is slow and sometimes does
+	 * not return good results.
+	 */
 	@Test(priority = 3, enabled = false)
 	public void verifyPageLayout() {
 
@@ -272,7 +277,7 @@ public class LoginTest extends BaseClass {
 
 	}
 
-	@Test(priority = 19, enabled = false)
+	@Test(priority = 19, enabled = true)
 	public void verifyAccountLocked() {
 
 		loginPage.setEmail("rizwan@convextech.com");
@@ -286,6 +291,11 @@ public class LoginTest extends BaseClass {
 
 	}
 
+	/*
+	 * This test case is disabled, due to unknown time set for locked Account. Once
+	 * we know the actual time set until which the account will remain locked we
+	 * will set the actual time and enable the test case.
+	 */
 	@Test(priority = 20, enabled = false)
 	public void verifyAccountLockedTime() throws InterruptedException {
 
@@ -299,7 +309,7 @@ public class LoginTest extends BaseClass {
 
 	}
 
-	@Test(priority = 21, enabled = false)
+	@Test(priority = 21, enabled = true)
 	public void verifyLoginWhileAccountLocked() {
 
 		loginPage.setEmail("rizwan@convextech.com");
@@ -311,6 +321,11 @@ public class LoginTest extends BaseClass {
 
 	}
 
+	/*
+	 * This test case is disabled, due to unknown time set for locked Account. Once
+	 * we know the actual time set until which the account will remain locked we
+	 * will set the actual time and enable the test case.
+	 */
 	@Test(priority = 22, enabled = false)
 	public void verifyLoginAccountUnlocked() {
 
@@ -526,10 +541,10 @@ public class LoginTest extends BaseClass {
 
 		SoftAssert softAssert = new SoftAssert();
 
-		boolean isLoginLinkVisible = loginPage.isLoginButtonVisible();
+		boolean isLoginLinkVisible = isWebElementDisplayed(headerPage.getLinkLogin());
 		softAssert.assertFalse(isLoginLinkVisible);
 
-		boolean isRegisterLinkVisible = loginPage.isRegisterLinkVisible();
+		boolean isRegisterLinkVisible = isWebElementDisplayed(headerPage.getLinkRegister());
 		softAssert.assertFalse(isRegisterLinkVisible);
 
 		softAssert.assertAll();

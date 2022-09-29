@@ -2,7 +2,6 @@ package com.cybermart.pages;
 
 import java.time.Duration;
 
-import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -172,111 +171,45 @@ public class LoginPage extends BaseClass {
 
 	}
 
-	public boolean isLoginLabelVisible() {
+	public WebElement getLabelLogin() {
 
-		try {
-			labelLogin.isDisplayed();
-			return true;
-		} catch (NoSuchElementException e) {
-			e.printStackTrace();
-			return false;
-		}
+		return labelLogin;
 
 	}
 
-	public boolean isEmailFieldVisible() {
+	public WebElement getLinkRegister() {
 
-		try {
-			inputFieldEmail.isDisplayed();
-			return true;
-		} catch (NoSuchElementException e) {
-			e.printStackTrace();
-			return false;
-		}
+		return linkRegister;
 
 	}
 
-	public boolean isPasswordFieldVisible() {
+	public WebElement getButtonLogin() {
 
-		try {
-			inputFieldPassword.isDisplayed();
-			return true;
-		} catch (NoSuchElementException e) {
-			e.printStackTrace();
-			return false;
-		}
+		return buttonLogin;
 
 	}
 
-	public boolean isRegisterLinkVisible() {
+	public WebElement getButtonLoginWithGoogle() {
 
-		try {
-			linkRegister.isDisplayed();
-			return true;
-		} catch (NoSuchElementException e) {
-			e.printStackTrace();
-			return false;
-		}
+		return buttonLoginWithGoogle;
 
 	}
 
-	public boolean isLoginButtonVisible() {
+	public WebElement getButtonLoginWithFacebook() {
 
-		try {
-			buttonLogin.isDisplayed();
-			return true;
-		} catch (NoSuchElementException e) {
-			e.printStackTrace();
-			return false;
-		}
+		return buttonLoginWithFacebook;
 
 	}
 
-	public boolean isGoogleButtonVisible() {
+	public WebElement getButtonTogglePassword() {
 
-		try {
-			buttonLoginWithGoogle.isDisplayed();
-			return true;
-		} catch (NoSuchElementException e) {
-			e.printStackTrace();
-			return false;
-		}
+		return buttonTogglePassword;
 
 	}
 
-	public boolean isFacebookButtonVisible() {
+	public WebElement getLinkForgotPassword() {
 
-		try {
-			buttonLoginWithFacebook.isDisplayed();
-			return true;
-		} catch (NoSuchElementException e) {
-			e.printStackTrace();
-			return false;
-		}
-
-	}
-
-	public boolean isTogglePasswordButtonVisible() {
-
-		try {
-			buttonTogglePassword.isDisplayed();
-			return true;
-		} catch (NoSuchElementException e) {
-			e.printStackTrace();
-			return false;
-		}
-
-	}
-
-	public boolean isForgotPasswordLinkVisible() {
-
-		try {
-			linkForgot.isDisplayed();
-			return true;
-		} catch (NoSuchElementException e) {
-			e.printStackTrace();
-			return false;
-		}
+		return linkForgot;
 
 	}
 

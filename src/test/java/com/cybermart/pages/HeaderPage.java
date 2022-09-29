@@ -19,10 +19,18 @@ public class HeaderPage extends BaseClass {
 	}
 
 	@FindBy(xpath = "//*[@id=\"topbar_main\"]/div/div[3]/div/span/a[1]")
-	WebElement login;
+	WebElement linkLogin;
+
+	public WebElement getLinkLogin() {
+		return linkLogin;
+	}
+
+	public WebElement getLinkRegister() {
+		return linkRegister;
+	}
 
 	@FindBy(xpath = "//*[@id=\"topbar_main\"]/div/div[3]/div/span/a[2]")
-	WebElement register;
+	WebElement linkRegister;
 
 	@FindBy(xpath = "//*[@id=\"topbar_main\"]/div/div[3]/div/div[2]")
 	WebElement btnProfile;
@@ -69,13 +77,13 @@ public class HeaderPage extends BaseClass {
 
 	public void clickLogin() {
 
-		login.click();
+		linkLogin.click();
 
 	}
 
 	public void clickRegister() {
 
-		register.click();
+		linkRegister.click();
 
 	}
 
@@ -97,7 +105,7 @@ public class HeaderPage extends BaseClass {
 
 	public boolean isLoggedOut() {
 
-		return login.isDisplayed();
+		return linkLogin.isDisplayed();
 
 	}
 

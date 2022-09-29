@@ -2,7 +2,6 @@ package com.cybermart.pages;
 
 import java.time.Duration;
 
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -17,30 +16,30 @@ public class ForgotPasswordPage extends BaseClass {
 
 	}
 
-	@FindBy(name = "Email")
-	WebElement txtEmail;
+	@FindBy(xpath = "//input[@id='forgotForm-Email']")
+	WebElement inputFieldEmail;
 
-	@FindBy(xpath = "//*[@id=\"Forgot_ForgotPage__H9Z3Q\"]/form/div[2]/button")
-	WebElement btnSendEmail;
+	@FindBy(xpath = "//button[@id='forgotForm-BtnSubmit']")
+	WebElement buttonSubmit;
 
-	@FindBy(xpath = "//*[@id=\"Forgot_forgot_box__drm1e\"]/form/div[2]/a")
+	@FindBy(xpath = "//a[@id='forgotForm-LoginLink']")
 	WebElement linkLogin;
 
-	@FindBy(xpath = "//*[@id=\"Forgot_ForgotPage__H9Z3Q\"]/form/div[1]/p")
+	@FindBy(xpath = "//p[@id='forgotForm-Email-helper-text']")
 	WebElement errorEmail;
 
-	@FindBy(xpath = "//*[@id=\"Forgot_forgot_box__drm1e\"]/form/p")
+	@FindBy(xpath = "//div[@id='forgotForm-ServerError']")
 	WebElement errorEmailNotRegistered;
 
 	public void clickEmail() {
 
-		txtEmail.click();
+		inputFieldEmail.click();
 
 	}
 
-	public void clickSendEmail() {
+	public void clickSubmitButton() {
 
-		btnSendEmail.click();
+		buttonSubmit.click();
 
 	}
 
@@ -52,14 +51,14 @@ public class ForgotPasswordPage extends BaseClass {
 
 	public void setEmail(String email) {
 
-		clearFieldData(txtEmail);
-		txtEmail.sendKeys(email);
+		clearFieldData(inputFieldEmail);
+		inputFieldEmail.sendKeys(email);
 
 	}
 
 	public String getEmailPlaceholder() {
 
-		return txtEmail.getAttribute("placeholder");
+		return inputFieldEmail.getAttribute("placeholder");
 
 	}
 
@@ -73,13 +72,6 @@ public class ForgotPasswordPage extends BaseClass {
 
 		myWait(Duration.ofSeconds(5)).until(ExpectedConditions.visibilityOf(errorEmailNotRegistered));
 		return errorEmailNotRegistered.getAttribute("innerHTML");
-
-	}
-
-	public void clearFieldData(WebElement element) {
-
-		element.sendKeys(Keys.SHIFT, Keys.ARROW_UP);
-		element.sendKeys(Keys.DELETE);
 
 	}
 

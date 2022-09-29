@@ -71,6 +71,10 @@ public class RegistrationTest extends BaseClass {
 		softAssert.assertAll();
 	}
 
+	/*
+	 * This test case is disabled, because the currently used library is too slow
+	 * and the shared results are not much useful.
+	 */
 	@Test(priority = 3, enabled = false)
 	public void verifyPageLayout() {
 
@@ -79,7 +83,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 4, enabled = false)
+	@Test(priority = 4, enabled = true)
 	public void verifyCursorPosition() {
 
 		WebElement activeElement = driver.switchTo().activeElement();
@@ -88,7 +92,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 5, enabled = false)
+	@Test(priority = 5, enabled = true)
 	public void verifyMinMaxCharLength() {
 
 		int[] charLength;
@@ -116,21 +120,21 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 6, enabled = false)
+	@Test(priority = 6, enabled = true)
 	public void verifyRegisterPageURL() throws InterruptedException {
 
 		myWait(Duration.ofSeconds(5)).until(ExpectedConditions.urlToBe(registrationPageURL));
 
 	}
 
-	@Test(priority = 7, enabled = false)
+	@Test(priority = 7, enabled = true)
 	public void verifyRegistrationPageTitle() {
 
 		myWait(Duration.ofSeconds(5)).until(ExpectedConditions.titleIs(registrationPageTitle));
 
 	}
 
-	@Test(priority = 8, enabled = false)
+	@Test(priority = 8, enabled = true)
 	public void verifyInputFieldsLabel() {
 
 		String actualLabel;
@@ -157,7 +161,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 9, enabled = false)
+	@Test(priority = 9, enabled = true)
 	public void verifyInputFieldsPlaceholder() {
 
 		String actualPlaceholder;
@@ -184,7 +188,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 10, enabled = false)
+	@Test(priority = 10, enabled = true)
 	public void verifyInputRequiredErrorMessages() {
 
 		String actualErrorMessage;
@@ -216,7 +220,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 11, enabled = false)
+	@Test(priority = 11, enabled = true)
 	public void verifyMalformedEmailErrorMessage() {
 
 		String actualErrorMessage;
@@ -245,7 +249,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 12, enabled = false)
+	@Test(priority = 12, enabled = true)
 	public void verifyErrorEmailAlreadyRegistered() {
 
 		registerPage.setFirstName("Muhammad");
@@ -262,7 +266,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 13, enabled = false)
+	@Test(priority = 13, enabled = true)
 	public void verifyCopyMaskedPassword() {
 
 		String copiedText;
@@ -279,7 +283,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 13, enabled = false)
+	@Test(priority = 13, enabled = true)
 	public void verifyCopyUnMaskedPassword() {
 
 		String copiedText;
@@ -300,7 +304,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 14, enabled = false)
+	@Test(priority = 14, enabled = true)
 	public void verifyPasswordIsVisible() {
 
 		String currentPasswordVisibility;
@@ -319,7 +323,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 15, enabled = false)
+	@Test(priority = 15, enabled = true)
 	public void verifyPasswordIsHidden() {
 
 		String currentPasswordVisibility;
@@ -338,7 +342,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 16, enabled = false)
+	@Test(priority = 16, enabled = true)
 	public void verifyPasswordMismatchedErrorMessage() {
 
 		registerPage.setPassword("Rizwan@123");
@@ -349,7 +353,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 17, enabled = false)
+	@Test(priority = 17, enabled = true)
 	public void verifyPasswordStrength() {
 
 		String actualErrorMessage;
@@ -378,7 +382,7 @@ public class RegistrationTest extends BaseClass {
 
 	}
 
-	@Test(priority = 18, enabled = false)
+	@Test(priority = 18, enabled = true)
 	public void verifyInvalidNumberErrorMessage() {
 
 		String actualErrorMessage;

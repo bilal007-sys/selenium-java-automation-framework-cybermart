@@ -65,7 +65,7 @@ public class ForgotPasswordTest extends BaseClass {
 	@Test(priority = 5, enabled = true)
 	public void verifyEmailRequiredErrorMessage() {
 
-		forgotPasswordPage.clickSendEmail();
+		forgotPasswordPage.clickSubmitButton();
 
 		String actualEmailRequiredError = forgotPasswordPage.getEmailError();
 		Assert.assertEquals(actualEmailRequiredError, errorEmailRequired);
@@ -78,22 +78,22 @@ public class ForgotPasswordTest extends BaseClass {
 		String actualError;
 
 		forgotPasswordPage.setEmail("rizwan123");
-		forgotPasswordPage.clickSendEmail();
+		forgotPasswordPage.clickSubmitButton();
 		actualError = forgotPasswordPage.getEmailError();
 		softAssert.assertEquals(actualError, errorMalformedEmail);
 
 		forgotPasswordPage.setEmail("123@1123.1123");
-		forgotPasswordPage.clickSendEmail();
+		forgotPasswordPage.clickSubmitButton();
 		actualError = forgotPasswordPage.getEmailError();
 		softAssert.assertEquals(actualError, errorMalformedEmail);
 
 		forgotPasswordPage.setEmail("a@a.a");
-		forgotPasswordPage.clickSendEmail();
+		forgotPasswordPage.clickSubmitButton();
 		actualError = forgotPasswordPage.getEmailError();
 		softAssert.assertEquals(actualError, errorMalformedEmail);
 
 		forgotPasswordPage.setEmail("rizwan@convextech,com");
-		forgotPasswordPage.clickSendEmail();
+		forgotPasswordPage.clickSubmitButton();
 		actualError = forgotPasswordPage.getEmailError();
 		softAssert.assertEquals(actualError, errorMalformedEmail);
 
@@ -106,7 +106,7 @@ public class ForgotPasswordTest extends BaseClass {
 	public void verifyUnRegisteredEmailErrorMessage() throws InterruptedException {
 
 		forgotPasswordPage.setEmail("rizwan100@convextech.com");
-		forgotPasswordPage.clickSendEmail();
+		forgotPasswordPage.clickSubmitButton();
 
 		String actualError = forgotPasswordPage.getUnregisteredEmailErrorMessage();
 		Assert.assertEquals(actualError, errorAccountNotRegistered);
@@ -118,9 +118,9 @@ public class ForgotPasswordTest extends BaseClass {
 	public void verifyForgotPassword() throws InterruptedException {
 
 		forgotPasswordPage.setEmail("rizwan@convextech.com");
-		forgotPasswordPage.clickSendEmail();
+		forgotPasswordPage.clickSubmitButton();
 
-		Assert.assertTrue(loginPage.isEmailFieldVisible());
+		Assert.assertTrue(isWebElementDisplayed(loginPage.getInputFieldEmail()));
 
 	}
 

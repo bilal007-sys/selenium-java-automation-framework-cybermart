@@ -12,6 +12,7 @@ import java.util.Random;
 
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -255,6 +256,20 @@ public class BaseClass {
 			System.out.println(bug);
 		}
 		return layoutBugs.size();
+
+	}
+
+	public boolean isWebElementDisplayed(WebElement element) {
+
+		try {
+			element.isDisplayed();
+			return true;
+		} catch (NoSuchElementException e) {
+
+			e.printStackTrace();
+			return false;
+
+		}
 
 	}
 

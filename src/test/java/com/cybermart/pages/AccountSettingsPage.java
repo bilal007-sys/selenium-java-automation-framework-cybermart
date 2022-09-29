@@ -418,6 +418,7 @@ public class AccountSettingsPage extends BaseClass {
 
 	}
 
+	@Override
 	public void clearFieldData(WebElement element) {
 
 		element.sendKeys(Keys.SHIFT, Keys.ARROW_UP);
